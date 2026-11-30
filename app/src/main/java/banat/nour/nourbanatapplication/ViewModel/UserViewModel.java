@@ -21,10 +21,10 @@ public class UserViewModel extends AndroidViewModel {
         repository = new UserRepository(application);
 
     }
-    public MyUser registerUser (MyUser user ){return repository.registerUser(user) ; }
+    public LiveData<MyUser> registerUser (MyUser user ){return repository.registerUser(user) ; }
 
 
-    public MyUser login(String email, String password) {
+    public LiveData<MyUser> login(String email, String password) {
         return repository.login(email, password);
     }
 
