@@ -59,6 +59,7 @@ public class UserRepository {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
     }
+    // singleton
 
 
     /** تسجيل مستخدم جديد في التطبيق */
