@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -21,13 +23,23 @@ import banat.nour.nourbanatapplication.R;
 
 
 public class MainActivity extends AppCompatActivity {
+    private Spinner spnrOperations ;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        spnrOperations = findViewById(R.id.spnrOperations);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        String[]ar = {"aa","bb","cc","dd"};
+        adapter.addAll(ar);
+        spnrOperations.setAdapter(adapter);
+
         if (savedInstanceState == null){
             replaceFragment(new HomeFragment());
         }
@@ -90,6 +102,12 @@ public class MainActivity extends AppCompatActivity {
             // Confirmation Dialog for Sign Out
             showSignOutDialog();
             return true;
+        }
+        else if (id == R.id.spnrOperations){
+            Toast.makeText(MainActivity.this, "successfully", Toast.LENGTH_SHORT).show();
+            return true ;
+
+
         }
 
         return super.onOptionsItemSelected(item);
