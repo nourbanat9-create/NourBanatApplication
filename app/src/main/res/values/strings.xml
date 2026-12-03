@@ -52,4 +52,13 @@
     <string name="hint_category">e.g. Novel, Academic, History</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string-array name="operations_array">
+        <item>aa</item>
+        <item>bb</item>
+        <item>cc</item>
+        <item>dd</item>
+    </string-array>
+
+
+
 </resources>

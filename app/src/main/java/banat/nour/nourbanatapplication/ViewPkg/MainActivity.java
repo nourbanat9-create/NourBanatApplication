@@ -38,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         String[]ar = {"aa","bb","cc","dd"};
         adapter.addAll(ar);
+        spnrOperations.setActivated(true);
         spnrOperations.setAdapter(adapter);
 
         if (savedInstanceState == null){
@@ -103,12 +104,7 @@ public class MainActivity extends AppCompatActivity {
             showSignOutDialog();
             return true;
         }
-        else if (id == R.id.spnrOperations){
-            Toast.makeText(MainActivity.this, "successfully", Toast.LENGTH_SHORT).show();
-            return true ;
 
-
-        }
 
         return super.onOptionsItemSelected(item);
     }
