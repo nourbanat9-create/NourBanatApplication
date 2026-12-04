@@ -2,6 +2,7 @@ package banat.nour.nourbanatapplication.ViewPkg;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,6 +17,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.regex.Pattern;
 
 import banat.nour.nourbanatapplication.Model.MyUserTable.MyUser;
 import banat.nour.nourbanatapplication.R;
@@ -88,20 +91,20 @@ public class SignUpActivity extends AppCompatActivity {
         String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
         String confirmPassword = etConfirmPassword.getText() != null ? etConfirmPassword.getText().toString().trim() : "";
 
-        if (fullName.isEmpty()) {
-            etFullName.setError("Full name is required");
+        if (fullName.isEmpty()|| !Pattern.matches("[a-zA-Z\\s]{3,}", fullName)) {
+            etFullName.setError("Name is required (min 3 letters)");
             etFullName.requestFocus();
             return;
         }
 
-        if (email.isEmpty()) {
+        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError("Email is required");
             etEmail.requestFocus();
             return;
         }
 
-        if (password.isEmpty()) {
-            etPassword.setError("Password is required");
+        if (password.isEmpty()|| password.length() < 6) {
+            etPassword.setError("Password is required (min 6 characters)");
             etPassword.requestFocus();
             return;
         }
@@ -111,40 +114,20 @@ public class SignUpActivity extends AppCompatActivity {
             etConfirmPassword.requestFocus();
             return;
         }
-        if (password.length() < 6) {
-            etPassword.setError("Password must be at least 6 characters");
-            etPassword.requestFocus();
-            return;
-        }
+
+
 
 // 2. فحص وتعقيد كلمة السر (أرقام وحروف وصيغ معقدة باستعمال الـ Regex)
-        if (!password.matches(".*[A-Z].*")) {
-            etPassword.setError("Password must contain at least one uppercase letter");
-            etPassword.requestFocus();
-            return;
-        }
 
-        if (!password.matches(".*[0-9].*")) {
-            etPassword.setError("Password must contain at least one number");
-            etPassword.requestFocus();
-            return;
-        }
 
         if (!cbTerms.isChecked()) {
             Toast.makeText(this, "Please agree to the Terms & Conditions", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        MyUser newUser = new MyUser();
-        newUser.setFullName(fullName);
-        newUser.email = email;
-        newUser.passw = password;
+        MyUser newUser = new MyUser(fullName , email ,password , confirmPassword);
 
-        userViewModel.registerUser(newUser);
-        Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
 
-        Intent intent = new Intent(SignUpActivity.this, MainActivity.class);
-        startActivity(intent);
-        finish();
+
     }
 }
