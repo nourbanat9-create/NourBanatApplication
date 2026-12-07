@@ -100,9 +100,28 @@ public class SignInActivity extends AppCompatActivity {
                 finish();
             }
 
+            userViewModel.login(email, password).observe(this, user -> {
+                // إيقاف التحميل عند وصول النتيجة
+                if (user != null) {
+                    // الخطوة 6أ: نجاح تسجيل الدخول
+                    String welcomeMsg = "Sign In successful!";
+                    if (user.getFullName() != null) {
+                        welcomeMsg += " Welcome back " + user.getFullName();
+                    }
+                    Toast.makeText(SignInActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
+                    finish(); // إغلاق شاشة الدخول بعد النجاح
+                } else {
+                    // الخطوة 6ب: فشل تسجيل الدخول
+                    Toast.makeText(SignInActivity.this, "Sign In failed. Invalid email or password.", Toast.LENGTH_LONG).show();
+                }
+            });
 
 
 
 
 
-    }}
+
+        }
+
+
+}

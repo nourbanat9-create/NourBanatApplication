@@ -74,4 +74,10 @@ public class MyUser {
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
+
+    public MyUser(String fullName, String email, String passw) {
+        this.fullName = fullName;
+        this.email = email;
+        this.passw = passw;
+    }
 }

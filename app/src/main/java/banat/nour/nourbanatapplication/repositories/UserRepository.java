@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.firebase.auth.AuthResult;
@@ -22,6 +23,7 @@ import banat.nour.nourbanatapplication.Model.AppDatabase;
 import banat.nour.nourbanatapplication.Model.MyUserTable.MyUser;
 import banat.nour.nourbanatapplication.Model.MyUserTable.MyUserQuery;
 import banat.nour.nourbanatapplication.Model.mytasksTable.MyTask;
+import banat.nour.nourbanatapplication.ViewModel.UserViewModel;
 import banat.nour.nourbanatapplication.ViewPkg.MainActivity;
 import banat.nour.nourbanatapplication.ViewPkg.SignInActivity;
 /**
@@ -55,6 +57,7 @@ public class UserRepository {
      *
      * @param application كائن التطبيق (Application) - غير مستخدم حالياً لكن يُحفظ ليتوافق مع نمط المستودعات.
      */
+    private UserViewModel userViewModel;
     public UserRepository(Application application) {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -139,6 +142,8 @@ public class UserRepository {
     public void logout() {
         mAuth.signOut();
     }
+
+
 
 
 }

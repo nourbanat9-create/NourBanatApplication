@@ -116,16 +116,30 @@ public class SignUpActivity extends AppCompatActivity {
         }
 
 
-
-// 2. فحص وتعقيد كلمة السر (أرقام وحروف وصيغ معقدة باستعمال الـ Regex)
-
-
         if (!cbTerms.isChecked()) {
             Toast.makeText(this, "Please agree to the Terms & Conditions", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        MyUser newUser = new MyUser(fullName , email ,password , confirmPassword);
+        // الخطوة 3: تفعيل حالة التحميل وبناء كائن المستخدم
+        MyUser newUser = new MyUser(fullName, email, password );
+
+        userViewModel.registerUser(newUser).observe(this, user -> {
+            // إيقاف التحميل عند وصول النتيجة
+
+            if (user != null) {
+                // الخطوة 6أ: نجاح التسجيل
+                String welcomeMsg = "Registration successful!";
+                if (user.getFullName() != null) {
+                    welcomeMsg += " Welcome " + user.getFullName();
+                }
+                Toast.makeText(SignUpActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
+                finish(); // إغلاق شاشة التسجيل بعد النجاح
+            } else {
+                // الخطوة 6ب: فشل التسجيل
+                Toast.makeText(SignUpActivity.this, "Registration failed. Please try again.", Toast.LENGTH_LONG).show();
+            }
+        });
 
 
 
