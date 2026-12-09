@@ -60,4 +60,8 @@
     </string-array>
 
 
+    <string name="nav_home">Home</string>
+    <string name="nav_add">Add Book</string>
+    <string name="eco_impact">Eco Impact</string>
+    <string name="profile">Profile</string>
 </resources>
