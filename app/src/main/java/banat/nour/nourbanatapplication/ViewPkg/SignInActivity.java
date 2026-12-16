@@ -94,11 +94,11 @@ public class SignInActivity extends AppCompatActivity {
                 etPassword.requestFocus();
                 return;
             }
-            else {
-                Intent intent = new Intent(SignInActivity.this , MainActivity.class);
-                startActivity(intent);
-                finish();
-            }
+//            else {
+//                Intent intent = new Intent(SignInActivity.this , MainActivity.class);
+//                startActivity(intent);
+//                finish();
+//            }
 
             userViewModel.login(email, password).observe(this, user -> {
                 // إيقاف التحميل عند وصول النتيجة
@@ -109,7 +109,10 @@ public class SignInActivity extends AppCompatActivity {
                         welcomeMsg += " Welcome back " + user.getFullName();
                     }
                     Toast.makeText(SignInActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
-                    finish(); // إغلاق شاشة الدخول بعد النجاح
+                Intent intent = new Intent(SignInActivity.this , MainActivity.class);
+                startActivity(intent);
+                finish();
+
                 } else {
                     // الخطوة 6ب: فشل تسجيل الدخول
                     Toast.makeText(SignInActivity.this, "Sign In failed. Invalid email or password.", Toast.LENGTH_LONG).show();
