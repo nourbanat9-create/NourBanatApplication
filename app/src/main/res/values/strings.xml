@@ -61,7 +61,9 @@
 
 
     <string name="nav_home">Home</string>
-    <string name="nav_add">Add Book</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_add_book">Add Book</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_profile">Profile</string>
     <string name="eco_impact">Eco Impact</string>
-    <string name="profile">Profile</string>
 </resources>

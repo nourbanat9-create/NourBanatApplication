@@ -14,6 +14,10 @@ public class MyUser {
     public String Keyid;
     public String passw;
 
+    public MyUser() {
+
+    }
+
     @Override
     public String toString() {
         return "MyUser{" +

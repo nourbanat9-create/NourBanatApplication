@@ -35,4 +35,19 @@
     <!-- Accent & Alert Colors -->
     <color name="delete_accent">#B91C1C</color>
     <color name="delete_accent_bg">#FFF5F5</color>
+
+
+        <!-- الألوان الأساسية - البرغندي والفخم -->
+    <color name="burgundy_primary">#6A1B29</color>       <!-- اللون الرئيسي للبطاقات العلوية والعناوين -->
+    <color name="burgundy_dark">#4A121C</color>         <!-- برغندي داكن جداً للأزرار والنصوص الغامقة -->
+    <color name="burgundy_light">#8C2638</color>        <!-- برغندي فاتح للعناصر الثانوية -->
+
+        <!-- خلفيات وخانات التطبيق - الكريمي الهادئ -->
+    <color name="cream_background">#FDFBF7</color>      <!-- لون خلفية الشاشة (NestedScrollView) -->
+    <color name="cream_card">#F4ECE1</color>            <!-- لون خلفية حقل البحث وخلفيات الكروت -->
+
+        <!-- الألوان المساعدة للنصوص والإضافات -->
+    <color name="text_primary_burgundy">#3B0E17</color> <!-- للنصوص الأساسية العميقة -->
+    <color name="text_secondary1">#7A6E6B</color>        <!-- للنصوص الفرعية والرمادية الدافئة -->
+    <color name="gold_accent">#D4AF37</color>           <!-- لون ذهبي ناعم لأزرار التمييز (مثل استكشف الآن) -->
 </resources>
