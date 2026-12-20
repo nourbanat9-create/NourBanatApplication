@@ -26,7 +26,7 @@
         android:background="@color/card_background"
         android:elevation="8dp"
         app:itemIconTint="@color/bottom_nav_color_state"
-        app:itemRippleColor="@color/forest_green_light"
+        app:itemRippleColor="@color/primary_light"
         app:itemTextColor="@color/bottom_nav_color_state"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />

@@ -23,7 +23,7 @@
         android:layout_marginTop="16dp"
         android:fontFamily="serif"
         android:text="@string/nav_explore"
-        android:textColor="@color/forest_green"
+        android:textColor="@color/burgundy_primary"
         android:textSize="22sp"
         android:textStyle="bold" />
 
