@@ -33,7 +33,7 @@
         android:layout_marginTop="8dp"
         android:gravity="center"
         android:text="Chat with community members regarding book swaps."
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/burgundy_dark"
         android:textSize="14sp" />
 
 </LinearLayout>
