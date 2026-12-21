@@ -50,10 +50,12 @@ public class MainActivity extends AppCompatActivity {
             } else if (itemId == R.id.nav_explore) {
                 replaceFragment(new ExploreFragment());
                 return true;
-            } else if (itemId == R.id.nav_add_book) {
+            }
+            else if (itemId == R.id.nav_add_book) {
                 replaceFragment(new AddBookFragment());
                 return true;
-            } else if (itemId == R.id.nav_messages) {
+            }
+                else if (itemId == R.id.nav_messages) {
                 replaceFragment(new MessagesFragment());
                 return true;
             } else if (itemId == R.id.nav_profile) {
